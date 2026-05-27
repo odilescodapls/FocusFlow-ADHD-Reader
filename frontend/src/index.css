@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App-wide defaults */
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply bg-stone-950 text-stone-100 antialiased;
+  }
+}
+
+/* OpenDyslexic (open-source) font faces. If CDN is blocked, UI falls back to system sans-serif. */
+@font-face {
+  font-family: 'OpenDyslexic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/files/opendyslexic-latin-400-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/files/opendyslexic-latin-700-normal.woff2')
+    format('woff2');
+}
+
+@media (prefers-color-scheme: dark) {
+  /* We intentionally keep a single theme (dark shell + light reader card). */
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Kindle / Notion-style reader typography for injected HTML */
+@layer components {
+  .ff-reader {
+    font-family: var(--ff-reader-font, ui-sans-serif, system-ui, -apple-system, sans-serif);
+    letter-spacing: var(--ff-letter-spacing, 0em);
+  }
+
+  .ff-reader p {
+    @apply mb-6 text-left text-lg leading-loose text-stone-600;
+  }
+
+  .ff-reader strong {
+    @apply font-bold text-stone-900;
+  }
+}
